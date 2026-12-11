@@ -3,4 +3,4 @@ from app.blueprints.main import bp
 
 @bp.route("/")
 def index():
-    return "Home"
+    return render_template("index.html")

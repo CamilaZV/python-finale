@@ -1,8 +1,6 @@
-from datetime import datetime, timezone
-
 from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from app.extensions import db
+from app.extensions import db, login_manager
 from flask_login import UserMixin
 
 # db.Model dice a User di essere una tabella
@@ -34,3 +32,7 @@ class User(db.Model, UserMixin):
         uselist=False, #Restituisce un solo oggetto, non una lista
         cascade="all, delete-orphan")
 
+# Requisito imprescindibile di Flask-Login per mantenere attiva la sessione utente tra le richieste HTTP.
+@login_manager.user_loader
+def load_user(user_id: str) -> User | None:
+    return db.session.get(User, int(user_id))

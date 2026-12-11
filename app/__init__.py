@@ -1,7 +1,7 @@
 from flask import Flask
 
 from config import DevelopmentConfig
-from app.extensions import db, login_manager, csrf, limiter
+from app.extensions import db, login_manager, csrf
 
 from app.seed_db import seed_roles
 
@@ -17,7 +17,6 @@ def create_app(config_class=DevelopmentConfig):
     db.init_app(app)
     login_manager.init_app(app)
     csrf.init_app(app)
-    limiter.init_app(app)
 
     with app.app_context(): # with Connection
         db.create_all() # Crea tutto quello che non esiste

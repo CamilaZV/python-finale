@@ -1,0 +1,14 @@
+{% extends "base.html" %} {% block titolo %}{{ super() }} - Register {%
+endblock%} {% block content %}
+<h1>Registrazione</h1>
+<form action="{{ url_for('auth.register') }}" method="POST" novalidate>
+  {{ form.hidden_tag() }} {% for field in [form.username, form.email,
+  form.password, form.confirm_password] %}
+  <div>
+    {{ field.label }} {{ field() }} {% for error in field.errors %}
+    <small class="field-error">{{ error }}</small>
+    {% endfor %}
+  </div>
+  {% endfor %} {{ form.submit() }}
+</form>
+{% endblock %}
